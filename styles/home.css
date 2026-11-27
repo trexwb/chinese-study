@@ -1,0 +1,503 @@
+/* ============================================================
+   今日页（screens/Home.jsx）私有样式，类名统一 home- 前缀。
+   依赖 base.css 的 tokens 与通用类（card / ring / section-title /
+   icon-button / screen / eyebrow / muted / tiny 等），本文件不重复定义。
+   ============================================================ */
+
+.home-screen {
+  gap: 18px;
+}
+
+/* ---------- 头部：日期问候 + 学段胶囊 + 设置 ---------- */
+
+.home-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.home-title {
+  margin-top: 5px;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.home-title em {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--red-deep);
+  letter-spacing: -0.01em;
+}
+
+.home-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding-top: 4px;
+}
+
+.home-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.home-stage-pill:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 连续天数与 XP ---------- */
+
+.home-streak-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+.home-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 650;
+}
+
+.home-dot-sep {
+  opacity: 0.55;
+}
+
+/* ---------- 目标卡：进度环 + 每日 XP ---------- */
+
+.home-hero-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 22px;
+  border-radius: 28px;
+  background:
+    radial-gradient(260px 180px at 100% 0%, rgba(168, 64, 42, 0.26), transparent 70%),
+    linear-gradient(145deg, #3a332b 0%, #26211a 56%, #1c1813 100%);
+  color: #f7f1e2;
+  box-shadow: 0 18px 44px rgba(28, 24, 19, 0.3);
+}
+
+.home-hero-card::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(247, 241, 226, 0.1);
+  border-radius: 50%;
+  right: -40px;
+  bottom: -70px;
+  pointer-events: none;
+}
+
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.home-hero-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: rgba(247, 241, 226, 0.62);
+}
+
+.home-hero-number {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.home-hero-number strong {
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.home-hero-number span {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: rgba(247, 241, 226, 0.62);
+}
+
+.home-hero-desc {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(247, 241, 226, 0.74);
+  max-width: 200px;
+}
+
+.home-hero-cta {
+  margin-top: 16px;
+  min-height: 40px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: #f4e9d2;
+  color: #2b2620;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(12, 10, 7, 0.24);
+}
+
+.home-hero-cta:active {
+  transform: scale(0.97);
+}
+
+/* 深色卡内覆盖共享进度环的配色（base.css 的 .ring-* 跟随令牌，这里局部翻色） */
+.home-hero-card .ring {
+  position: relative;
+  flex: none;
+}
+
+.home-hero-card .ring-track {
+  stroke: rgba(244, 233, 210, 0.16);
+}
+
+.home-hero-card .ring-value {
+  stroke: #e2a68e;
+}
+
+.home-hero-card .ring-center strong {
+  color: #f7f1e2;
+  font-weight: 500;
+}
+
+.home-hero-card .ring-center strong small {
+  color: rgba(247, 241, 226, 0.6);
+}
+
+.home-hero-card .ring-center span {
+  color: rgba(247, 241, 226, 0.55);
+}
+
+/* ---------- 今日清单 ---------- */
+
+.home-check-card {
+  padding-bottom: 8px;
+}
+
+.home-checklist {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-check-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 56px 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 6px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.home-check-row:last-child {
+  border-bottom: 0;
+}
+
+.home-check-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.home-check-row.done .home-check-icon {
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.home-check-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-check-label {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.home-check-detail {
+  margin-top: 1px;
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.home-check-row.done .home-check-label {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+.home-check-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.home-check-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--red-solid);
+  transition: width 0.3s ease;
+}
+
+.home-check-row.done .home-check-track span {
+  background: var(--green);
+}
+
+.home-check-row > .icon {
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+/* ---------- 每日一句 ---------- */
+
+.home-quote-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 20px 20px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.home-quote-card::after {
+  content: "」";
+  position: absolute;
+  top: -34px;
+  right: 12px;
+  font-family: var(--serif);
+  font-size: 110px;
+  line-height: 1;
+  color: var(--red);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.home-quote-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.home-quote-line-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.home-quote-line {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.home-quote-meta {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- 六大模块快捷入口 ---------- */
+
+.home-module-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 118px;
+  padding: 14px;
+  border-radius: 19px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.home-tile:active {
+  transform: scale(0.985);
+}
+
+.home-tile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.home-tile-icon.red { background: var(--red-soft); color: var(--red-deep); }
+.home-tile-icon.green { background: var(--green-soft); color: var(--green-deep); }
+.home-tile-icon.blue { background: var(--blue-soft); color: var(--blue); }
+.home-tile-icon.amber { background: var(--amber-soft); color: var(--amber); }
+.home-tile-icon.violet { background: var(--violet-soft); color: var(--violet); }
+.home-tile-icon.teal { background: var(--teal-soft); color: var(--teal); }
+
+.home-tile-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.home-tile-desc {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* ---------- 近 7 天学习节奏 ---------- */
+
+.home-week-card {
+  padding-bottom: 14px;
+}
+
+.home-week-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.home-week-day {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.home-week-bar-wrap {
+  height: 48px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.home-week-bar {
+  display: block;
+  width: 16px;
+  min-height: 4px;
+  border-radius: 5px;
+  background: var(--surface-3);
+}
+
+.home-week-day.today .home-week-bar {
+  background: var(--red-solid);
+}
+
+.home-week-day.today .home-week-label {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+
+.home-week-label {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+/* ---------- 页脚 ---------- */
+
+.home-foot {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 0 6px;
+}
+
+/* ---------- 小屏与无障碍 ---------- */
+
+@media (max-width: 365px) {
+  .home-title {
+    font-size: 24px;
+  }
+
+  .home-hero-card {
+    padding: 20px 16px;
+  }
+
+  .home-hero-number strong {
+    font-size: 38px;
+  }
+
+  .home-module-grid {
+    gap: 8px;
+  }
+
+  .home-check-row {
+    grid-template-columns: 32px minmax(0, 1fr) 44px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-check-track span,
+  .home-stage-pill,
+  .home-hero-cta,
+  .home-tile {
+    transition: none;
+  }
+}

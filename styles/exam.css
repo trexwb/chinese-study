@@ -1,0 +1,989 @@
+/* ============================================================
+   模拟页（screens/Exam.jsx）私有样式，类名统一 exam- 前缀。
+   依赖 base.css 的 tokens 与通用类（card / chip / segmented / progress /
+   ring / text-button / back-button / form-note / empty-state 等），
+   本文件不重复定义。
+   ============================================================ */
+
+.exam-screen {
+  gap: 18px;
+}
+
+.exam-head-count {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+.exam-head-count small {
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ---------- 续答草稿卡 ---------- */
+
+.exam-resume-card {
+  padding: 14px 15px;
+  border-radius: 19px;
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 26%, transparent);
+}
+
+.exam-resume-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.exam-resume-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--amber);
+  flex: none;
+}
+
+.exam-resume-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.exam-resume-main strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.exam-resume-main p {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.exam-resume-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.exam-resume-button {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--ink-solid);
+  color: #f7f1e2;
+  font-size: 12.5px;
+  font-weight: 650;
+  transition: transform 0.15s ease;
+}
+
+.exam-resume-button:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 选卷列表 ---------- */
+
+.exam-paper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-paper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: 17px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.exam-paper:active {
+  transform: scale(0.99);
+}
+
+.exam-paper-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exam-paper-name {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.exam-paper-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.exam-paper-record {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.exam-paper-side {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.exam-paper-resume {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- 历史成绩 ---------- */
+
+.exam-hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exam-hist-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.exam-hist-row:active {
+  transform: scale(0.99);
+}
+
+.exam-hist-row:disabled {
+  opacity: 0.72;
+}
+
+.exam-hist-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exam-hist-name {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.exam-hist-meta {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.exam-hist-side {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-hist-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.exam-hist-score strong {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.exam-hist-score span {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.exam-load-more {
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 12.5px;
+}
+
+/* ---------- 作答页：顶栏与进度 ---------- */
+
+.exam-taking {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exam-taking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.exam-timer.overdue {
+  background: var(--red-soft);
+  border-color: color-mix(in srgb, var(--red) 26%, transparent);
+  color: var(--red-deep);
+}
+
+.exam-progress-note {
+  margin-top: -6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- 作答页：板块与题目 ---------- */
+
+.exam-section-card {
+  padding-bottom: 6px;
+}
+
+.exam-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exam-section-head h2 {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.exam-section-score {
+  flex: none;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exam-passage {
+  margin-top: 12px;
+}
+
+.exam-passage-text {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.exam-passage.clamped .exam-passage-text {
+  position: relative;
+  max-height: 232px;
+  overflow: hidden;
+}
+
+.exam-passage.clamped .exam-passage-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(180deg, transparent, var(--surface-2) 78%);
+  pointer-events: none;
+}
+
+.exam-passage-toggle {
+  margin-top: 8px;
+}
+
+.exam-questions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.exam-q {
+  padding: 16px 0 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.exam-q:first-child {
+  border-top: 0;
+}
+
+.exam-q-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-q-no {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: var(--ink-solid);
+  color: #f7f1e2;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exam-q-type {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exam-q-score {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exam-q-stem {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.exam-q-material {
+  margin-top: 9px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+/* ---------- 选项与作答输入 ---------- */
+
+.exam-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.exam-option {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+button.exam-option:active {
+  transform: scale(0.985);
+}
+
+.exam-option-letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.exam-option-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.exam-option.selected {
+  background: var(--red-soft);
+  border-color: color-mix(in srgb, var(--red) 38%, transparent);
+}
+
+.exam-option.selected .exam-option-letter {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: #fff;
+}
+
+/* 解析回看里的静态选项：不可点，标记正确项与误选 */
+.exam-option.locked {
+  cursor: default;
+}
+
+.exam-option.locked.answer {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 34%, transparent);
+  color: var(--green-deep);
+}
+
+.exam-option.locked.answer .exam-option-letter {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--on-green-deep);
+}
+
+.exam-option.locked.wrong {
+  background: var(--red-soft);
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+  color: var(--red-deep);
+}
+
+.exam-option.locked.wrong .exam-option-letter {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: #fff;
+}
+
+.exam-textarea {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.exam-textarea::placeholder {
+  color: var(--muted);
+}
+
+.exam-essay-count {
+  margin-top: 7px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.exam-essay-count.ok {
+  color: var(--green);
+  font-weight: 650;
+}
+
+/* ---------- 作答页：板块导航与答题卡 ---------- */
+
+.exam-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.exam-nav .primary-button,
+.exam-nav .secondary-button,
+.exam-nav .ghost-button {
+  flex: 1;
+}
+
+.exam-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exam-sheet-group {
+  padding-bottom: 2px;
+}
+
+.exam-sheet-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.exam-sheet-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.exam-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.exam-sheet-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  transition: transform 0.15s ease;
+}
+
+.exam-sheet-cell:active {
+  transform: scale(0.94);
+}
+
+.exam-sheet-cell.filled {
+  background: var(--ink-solid);
+  border-color: var(--ink-solid);
+  color: #f7f1e2;
+}
+
+/* ---------- 评分页 ---------- */
+
+.exam-scoring {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-scoring-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.exam-objective-card {
+  padding-bottom: 15px;
+}
+
+.exam-objective-ok {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--green-deep);
+}
+
+.exam-objective-line {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.exam-wrong-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.exam-wrong-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red-deep);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.exam-grade-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-answer-block {
+  margin-top: 12px;
+}
+
+.exam-answer-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.exam-your-answer {
+  margin-top: 5px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.exam-your-answer.blank {
+  color: var(--muted);
+}
+
+.exam-ref-answer {
+  margin-top: 5px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--green-soft);
+  border: 1px solid color-mix(in srgb, var(--green) 22%, transparent);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.exam-explain-zone {
+  margin-top: 12px;
+}
+
+.exam-explain {
+  margin-top: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  border-left: 3px solid var(--amber);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+.exam-grade-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.exam-grade-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 650;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.exam-grade-chip:active {
+  transform: scale(0.95);
+}
+
+.exam-grade-chip.active {
+  background: var(--ink-solid);
+  border-color: var(--ink-solid);
+  color: #f7f1e2;
+}
+
+/* ---------- 成绩单 ---------- */
+
+.exam-report {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-report-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 18px 18px;
+  border-radius: 24px;
+  background:
+    radial-gradient(320px 200px at 50% -10%, rgba(168, 64, 42, 0.14), transparent 72%),
+    var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.exam-report-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.exam-report-hero .ring {
+  margin-top: 2px;
+}
+
+.exam-report-hero .ring-center strong {
+  font-size: 30px;
+}
+
+.exam-report-level {
+  display: flex;
+  justify-content: center;
+}
+
+.exam-report-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.exam-report-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.exam-report-split div {
+  padding: 10px 6px 9px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.exam-report-split strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.exam-report-split span {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.exam-sec-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.exam-sec-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.exam-sec-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.exam-sec-value {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exam-sec-value strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.exam-report-note {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.exam-report-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exam-report-actions .primary-button,
+.exam-report-actions .secondary-button,
+.exam-report-actions .ghost-button {
+  width: 100%;
+}
+
+/* ---------- 逐题解析回看 ---------- */
+
+.exam-review {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exam-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-review-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-review-card.bad {
+  border-color: color-mix(in srgb, var(--red) 26%, transparent);
+}
+
+.exam-review-card.partial {
+  border-color: color-mix(in srgb, var(--amber) 26%, transparent);
+}
+
+.exam-review-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-status-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.exam-status-pill.ok {
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.exam-status-pill.bad {
+  background: var(--red-soft);
+  color: var(--red-deep);
+}
+
+.exam-status-pill.partial {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+/* ---------- 小屏与无障碍 ---------- */
+
+@media (max-width: 365px) {
+  .exam-paper {
+    padding: 12px 13px;
+  }
+
+  .exam-passage-text {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+
+  .exam-sheet-grid {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 7px;
+  }
+
+  .exam-report-split strong {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-paper,
+  .exam-hist-row,
+  .exam-sheet-cell,
+  .exam-option,
+  .exam-grade-chip,
+  .exam-resume-button {
+    transition: none;
+  }
+}

@@ -1,0 +1,8 @@
+.build/
+.build-previous/
+.build-data/
+.zcode/
+dev/dist/
+.DS_Store
+node_modules/
+__pycache__/

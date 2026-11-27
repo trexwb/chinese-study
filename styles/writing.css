@@ -1,0 +1,785 @@
+/* ============================================================
+   作文页（screens/Writing.jsx）
+   题库 / 技法 / 素材 / 范文 / 我的练笔
+   类名一律 writing- 前缀；布局骨架与设计 tokens 来自 base.css。
+   ============================================================ */
+
+/* ---------- 页头与筛选 ---------- */
+
+.writing-head-count {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 500;
+  text-align: right;
+  color: var(--ink);
+}
+
+.writing-head-count small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.writing-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-count {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 0 3px;
+}
+
+.writing-more {
+  margin-top: 2px;
+}
+
+.writing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- 列表条目（题库 / 技法 / 素材 / 范文共用卡壳） ---------- */
+
+.writing-item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.writing-item.open {
+  border-color: color-mix(in srgb, var(--red) 30%, transparent);
+}
+
+.writing-item-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  text-align: left;
+}
+
+.writing-item-row > .icon {
+  flex: none;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.writing-item-main {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.writing-item-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.writing-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.writing-item-status,
+.writing-item-theme {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.writing-item-blurb {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.writing-material-blurb {
+  -webkit-line-clamp: 4;
+}
+
+/* 展开后正文以完整块呈现，摘要行隐藏避免重复。 */
+.writing-item.open .writing-item-blurb {
+  display: none;
+}
+
+.writing-item-expand {
+  padding: 14px 14px 15px;
+  border-top: 1px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- 解读块（审题立意 / 提纲 / 评分要点等） ---------- */
+
+.writing-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.writing-guide-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.writing-guide-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--red-deep);
+}
+
+.writing-guide-label .icon {
+  color: var(--red);
+}
+
+.writing-guide-label.ok {
+  color: var(--green-deep);
+}
+
+.writing-guide-label.ok .icon {
+  color: var(--green);
+}
+
+.writing-guide-label.bad {
+  color: var(--red-deep);
+}
+
+.writing-guide-label.bad .icon {
+  color: var(--red);
+}
+
+.writing-info-block {
+  font-size: 12.8px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.writing-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.writing-guide-list.dotted li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.writing-guide-list.dotted li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0.6;
+}
+
+.writing-guide-list.steps {
+  counter-reset: step;
+}
+
+.writing-guide-list.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 34px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.writing-guide-list.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-family: var(--serif);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--red-deep);
+  background: var(--red-soft);
+  border-radius: 7px;
+  padding: 1px 6px;
+}
+
+.writing-guide-list.mark li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.writing-guide-list.mark .icon {
+  flex: none;
+  margin-top: 4px;
+}
+
+.writing-guide-list.mark.ok .icon {
+  color: var(--green);
+}
+
+.writing-guide-list.mark.bad .icon {
+  color: var(--red);
+}
+
+.writing-upgrade {
+  background: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* ---------- 素材 ---------- */
+
+.writing-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.writing-search .icon {
+  color: var(--muted);
+}
+
+.writing-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+}
+
+.writing-search input:focus {
+  outline: none;
+}
+
+.writing-search input::placeholder {
+  color: var(--muted);
+}
+
+.writing-usage {
+  background: var(--green-soft);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.writing-usage-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+}
+
+.writing-usage-label .icon {
+  color: var(--green);
+}
+
+.writing-usage p:last-child {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.writing-source {
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- 范文 ---------- */
+
+.writing-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.writing-detail-head h1 {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.writing-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.writing-meta-plain {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.writing-detail-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.writing-essay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.writing-essay-para {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.writing-essay-no {
+  flex: none;
+  padding-top: 5px;
+  font-family: var(--serif);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.writing-essay-para-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.writing-essay-text {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+
+.writing-essay-comment {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--blue-soft);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.writing-essay-tag {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.writing-highlights ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.writing-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.8px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.writing-highlights .icon {
+  flex: none;
+  margin-top: 4px;
+  color: var(--amber);
+}
+
+/* ---------- 练笔：选题 ---------- */
+
+.writing-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-prac-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.writing-prac-stats div {
+  padding: 10px 4px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.writing-prac-stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.writing-prac-stats span {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.writing-prac-note {
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.writing-draft-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.writing-draft-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.writing-draft-row:active {
+  transform: scale(0.99);
+}
+
+.writing-draft-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.writing-draft-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.writing-draft-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* ---------- 练笔：编辑器 ---------- */
+
+.writing-editor-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.writing-topic-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.writing-topic-toggle {
+  width: 100%;
+  text-align: left;
+}
+
+.writing-topic-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.7;
+}
+
+.writing-topic-title.open {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.writing-topic-toggle-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.writing-editor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-editor-input {
+  width: 100%;
+  min-height: 300px;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 14px 15px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 2.05;
+  letter-spacing: 0.02em;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.writing-editor-input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: var(--surface);
+}
+
+.writing-save-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.writing-save-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  flex: none;
+}
+
+.writing-save-dot.dirty {
+  background: var(--amber);
+}
+
+.writing-save-dot.ok {
+  background: var(--green);
+}
+
+.writing-save-line .text-button {
+  margin-left: auto;
+}
+
+.writing-word-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.writing-word-main strong {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.writing-word-main span {
+  margin-left: 6px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.writing-word-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+
+.writing-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- 练笔：完成与对照 ---------- */
+
+.writing-done-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.writing-done-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.writing-done-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.writing-done-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.writing-done-button {
+  flex: none;
+}
+
+.writing-done-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.writing-ref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-ref-card .segmented {
+  flex: none;
+}
+
+.writing-ref-essay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.writing-ref-chips {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.writing-ref-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.writing-ref-head strong {
+  font-size: 13px;
+}
+
+.writing-ref-empty {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* ---------- 小屏与无障碍 ---------- */
+
+@media (max-width: 365px) {
+  .writing-head-count {
+    font-size: 20px;
+  }
+
+  .writing-detail-head h1 {
+    font-size: 22px;
+  }
+
+  .writing-essay-text {
+    font-size: 15px;
+  }
+
+  .writing-editor-input {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-item,
+  .writing-editor-input,
+  .writing-draft-row {
+    transition: none;
+  }
+}

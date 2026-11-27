@@ -1,0 +1,583 @@
+/* ============================================================
+   速查页（screens/Lab.jsx）
+   知识速查 / 答题模板 / 错题本
+   类名一律 lab- 前缀；布局骨架与设计 tokens 来自 base.css。
+   ============================================================ */
+
+/* ---------- 页头 ---------- */
+
+.lab-head-count {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 500;
+  text-align: right;
+  color: var(--ink);
+}
+
+.lab-head-count small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- 搜索框 / 计数 / 提示 ---------- */
+
+.lab-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 8px 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+}
+
+.lab-search .icon {
+  color: var(--muted);
+}
+
+.lab-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.lab-search input::placeholder {
+  color: var(--muted);
+}
+
+.lab-count {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: -2px 2px 0;
+}
+
+.lab-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.lab-hint .icon {
+  flex: none;
+  color: var(--amber);
+}
+
+.lab-filter-label {
+  margin: 4px 2px -2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.lab-more {
+  margin-top: 2px;
+}
+
+/* ---------- 速查 / 模板 · 词条卡 ---------- */
+
+.lab-know-view,
+.lab-tpl-view,
+.lab-mist-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-know-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-know-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.lab-know-card.open {
+  border-color: var(--line-strong);
+}
+
+.lab-know-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 15px;
+  text-align: left;
+}
+
+.lab-know-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lab-know-title {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.lab-know-preview {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lab-know-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.lab-know-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 15px 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.lab-know-text {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.lab-know-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-sub-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* 手法卡：课文示例与答题句式 */
+
+.lab-know-sample,
+.lab-know-effect,
+.lab-wy-usage {
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-know-sample {
+  background: var(--surface-2);
+}
+
+.lab-know-sample p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.lab-know-effect {
+  background: var(--red-soft);
+}
+
+.lab-know-effect p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--red-deep);
+}
+
+/* 文言字词卡 */
+
+.lab-wy-word {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lab-wy-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.lab-wy-meanings {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-wy-meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.lab-wy-meaning:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lab-wy-sense {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.lab-wy-example {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.lab-wy-trans {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.lab-wy-usage {
+  background: var(--green-soft);
+}
+
+.lab-wy-usage p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--green-deep);
+}
+
+/* 模板卡 */
+
+.lab-tpl-formula {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--red-soft);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--red-deep);
+}
+
+.lab-tpl-formula .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--red);
+}
+
+.lab-tpl-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-tpl-steps li {
+  position: relative;
+  padding-left: 27px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  counter-increment: step;
+}
+
+.lab-tpl-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-tpl-example {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lab-tpl-stem {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.lab-tpl-answer {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--green-deep);
+  background: var(--green-soft);
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+/* ---------- 错题本 ---------- */
+
+.lab-mist-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.lab-mist-stats div {
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.lab-mist-stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.lab-mist-stats span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.lab-mist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-mist-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.lab-mist-card.open {
+  border-color: var(--line-strong);
+}
+
+.lab-mist-card.done {
+  border-style: dashed;
+  opacity: 0.78;
+}
+
+.lab-mist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 8px 4px 0;
+}
+
+.lab-mist-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 10px 0 10px 15px;
+  text-align: left;
+}
+
+.lab-mist-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lab-mist-qtype {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.lab-mist-top .tiny {
+  margin-left: auto;
+}
+
+.lab-mist-stem {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lab-mist-card.open .lab-mist-stem {
+  display: block;
+  overflow: visible;
+}
+
+.lab-mist-last {
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.lab-mist-last.ok {
+  color: var(--green);
+}
+
+.lab-mist-last.bad {
+  color: var(--red-deep);
+}
+
+.lab-mist-master {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-top: 9px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-mist-master.on {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  color: var(--green-deep);
+}
+
+.lab-mist-open {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 15px 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.lab-mist-block {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lab-mist-block p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.lab-mist-block.soft p {
+  color: var(--ink-soft);
+}
+
+.lab-mist-meta {
+  padding: 0 2px;
+}
+
+.lab-mist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lab-mist-redo {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.lab-mist-redo.ok {
+  background: var(--green-soft);
+  color: var(--green-deep);
+  border: 1px solid color-mix(in srgb, var(--green) 26%, transparent);
+}
+
+.lab-mist-redo.bad {
+  background: var(--red-soft);
+  color: var(--red-deep);
+  border: 1px solid color-mix(in srgb, var(--red) 24%, transparent);
+}
+
+.lab-mist-actions .text-button {
+  min-height: 42px;
+}
+
+/* ---------- 小屏 ---------- */
+
+@media (max-width: 365px) {
+  .lab-know-row {
+    padding: 13px 13px;
+  }
+
+  .lab-know-body,
+  .lab-mist-open {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .lab-mist-stats strong {
+    font-size: 19px;
+  }
+}
